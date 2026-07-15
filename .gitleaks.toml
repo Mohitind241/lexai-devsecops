@@ -1,0 +1,44 @@
+title = "LexAI Gitleaks Configuration"
+
+[allowlist]
+  description = "Global allowlist for known safe patterns"
+  paths = [
+    '''.gitleaks.toml''',
+    '''package-lock.json''',
+    '''.env.example''',
+  ]
+  regexes = [
+    '''EXAMPLE_KEY''',
+    '''your_openai_api_key_here''',
+    '''your_super_secret_jwt_key_change_this_in_production''',
+    '''yourpassword''',
+    '''sk-placeholder''',
+  ]
+
+[[rules]]
+  description = "JWT Secret"
+  id = "jwt-secret"
+  regex = '''(?i)(jwt[_\-]?secret\s*[=:]\s*)['"]?([a-zA-Z0-9_\-]{20,})['"]?'''
+  severity = "HIGH"
+  tags = ["jwt", "secret"]
+
+[[rules]]
+  description = "OpenAI API Key"
+  id = "openai-key"
+  regex = '''sk-[a-zA-Z0-9]{48}'''
+  severity = "CRITICAL"
+  tags = ["openai", "api-key"]
+
+[[rules]]
+  description = "Generic API Key"
+  id = "generic-api-key"
+  regex = '''(?i)(api[_\-]?key\s*[=:]\s*)['"]?([a-zA-Z0-9_\-]{20,})['"]?'''
+  severity = "HIGH"
+  tags = ["api", "secret"]
+
+[[rules]]
+  description = "Database Password"
+  id = "db-password"
+  regex = '''(?i)(db[_\-]?password\s*[=:]\s*)['"]?([^\s'"]{8,})['"]?'''
+  severity = "HIGH"
+  tags = ["database", "password"]

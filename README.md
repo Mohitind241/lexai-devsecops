@@ -1,11 +1,49 @@
-# LexAI – AI-Powered Legal Document Intelligence Platform
+# 🔐 LexAI – AI-Powered Legal Document Intelligence Platform
 
-> **Production-grade DevOps Capstone Project** | Portfolio Showcase | DevOps Training | Interview Demonstration
+> **Production-grade DevOps Capstone Project** | DevSecOps Showcase | Portfolio | Interview Demonstration
 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green?logo=node.js)](https://nodejs.org)
+## 🔐 DevSecOps Pipeline Status
+
+[![DevSecOps Pipeline](https://github.com/Mohitind241/lexai-devsecops/actions/workflows/devsecops.yml/badge.svg?branch=devsecops)](https://github.com/Mohitind241/lexai-devsecops/actions/workflows/devsecops.yml)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Mohitind241_lexai-devsecops&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=Mohitind241_lexai-devsecops)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=Mohitind241_lexai-devsecops&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=Mohitind241_lexai-devsecops)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=Mohitind241_lexai-devsecops&metric=bugs)](https://sonarcloud.io/summary/new_code?id=Mohitind241_lexai-devsecops)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=Mohitind241_lexai-devsecops&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=Mohitind241_lexai-devsecops)
+[![Docker Image](https://img.shields.io/docker/v/mohitdocker241/lexai-backend?label=DockerHub&logo=docker)](https://hub.docker.com/r/mohitdocker241/lexai-backend)
+[![Node.js](https://img.shields.io/badge/Node.js-20-green?logo=node.js)](https://nodejs.org)
 [![React](https://img.shields.io/badge/React-18-blue?logo=react)](https://reactjs.org)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue?logo=postgresql)](https://www.postgresql.org)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+
+---
+
+## 🛡️ DevSecOps Security Pipeline
+
+This project implements a **6-stage DevSecOps "Shift-Left" pipeline** — security is enforced at every step before deployment.
+
+```
+git push → [Secret Scan] → [SAST] → [Dependency Audit] → [Container Scan] → [Sign+SBOM] → [DockerHub] → [DAST]
+               │               │              │                    │                │                          │
+           Gitleaks       SonarCloud      npm audit             Trivy           Cosign+Syft              OWASP ZAP
+           (secrets)      (code bugs)   (CVE packages)      (image CVEs)    (supply chain)           (runtime vulns)
+```
+
+| Stage | Tool | What It Catches | Blocks Deploy? |
+|---|---|---|---|
+| 1️⃣ Secret Scanning | Gitleaks | Leaked API keys, tokens in git | ✅ YES |
+| 2️⃣ SAST | SonarCloud | SQL injection, XSS, code bugs | ✅ YES |
+| 3️⃣ Dependency Audit | npm audit | Vulnerable npm packages | ✅ YES (CRITICAL) |
+| 4️⃣ Container Scan | Trivy | OS/library CVEs in Docker image | ✅ YES (CRITICAL) |
+| 5️⃣ Image Signing | Cosign + Syft | Supply chain security + SBOM | Signs image |
+| 6️⃣ DAST | OWASP ZAP | Runtime XSS, SQLi, misconfigs | Report only |
+
+### Security Reports
+After each pipeline run, download reports from **GitHub Actions → Artifacts**:
+- `trivy-scan-report` — Container vulnerability report
+- `dependency-audit-report` — npm vulnerability report
+- `zap-security-report` — Runtime DAST scan report
+- `sbom-lexai-backend.spdx.json` — Software Bill of Materials
+
+---
 
 ---
 
