@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # ── PostgreSQL Database ────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: lexai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lexai_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lexaipassword}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lexai_network
+
+  # ── Backend API ────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lexai_backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      - DB_HOST=postgres
+      - NODE_ENV=production
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/logs:/app/logs
+    networks:
+      - lexai_network
+
+  # ── Frontend ───────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: lexai_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - lexai_network
+
+volumes:
+  postgres_data:
+    name: lexai_postgres_data
+
+networks:
+  lexai_network:
+    name: lexai_network
+    driver: bridge
