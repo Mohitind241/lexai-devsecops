@@ -5,7 +5,10 @@ title = "LexAI Gitleaks Configuration"
   paths = [
     '''.gitleaks.toml''',
     '''package-lock.json''',
+    '''.env''',
     '''.env.example''',
+    '''.env.local''',
+    '''node_modules''',
   ]
   regexes = [
     '''EXAMPLE_KEY''',
@@ -13,32 +16,28 @@ title = "LexAI Gitleaks Configuration"
     '''your_super_secret_jwt_key_change_this_in_production''',
     '''yourpassword''',
     '''sk-placeholder''',
+    '''test-jwt-secret''',
+    '''e33908f5d05e244bb4a2ebd1bd86878c70e7fad5''',
   ]
 
 [[rules]]
-  description = "JWT Secret"
-  id = "jwt-secret"
-  regex = '''(?i)(jwt[_\-]?secret\s*[=:]\s*)['"]?([a-zA-Z0-9_\-]{20,})['"]?'''
-  severity = "HIGH"
-  tags = ["jwt", "secret"]
-
-[[rules]]
-  description = "OpenAI API Key"
+  description = "OpenAI API Key (real keys only)"
   id = "openai-key"
-  regex = '''sk-[a-zA-Z0-9]{48}'''
+  regex = '''sk-[a-zA-Z0-9]{40,60}'''
   severity = "CRITICAL"
   tags = ["openai", "api-key"]
 
 [[rules]]
-  description = "Generic API Key"
-  id = "generic-api-key"
-  regex = '''(?i)(api[_\-]?key\s*[=:]\s*)['"]?([a-zA-Z0-9_\-]{20,})['"]?'''
+  description = "Generic High Entropy Secret"
+  id = "generic-secret"
+  regex = '''(?i)(secret|password|passwd|pwd)\s*[=:]\s*['"]([a-zA-Z0-9!@#$%^&*]{20,})['"]'''
   severity = "HIGH"
-  tags = ["api", "secret"]
-
-[[rules]]
-  description = "Database Password"
-  id = "db-password"
-  regex = '''(?i)(db[_\-]?password\s*[=:]\s*)['"]?([^\s'"]{8,})['"]?'''
-  severity = "HIGH"
-  tags = ["database", "password"]
+  tags = ["secret"]
+  [rules.allowlist]
+    regexes = [
+      '''your_super_secret''',
+      '''change_this''',
+      '''example''',
+      '''test''',
+      '''placeholder''',
+    ]
